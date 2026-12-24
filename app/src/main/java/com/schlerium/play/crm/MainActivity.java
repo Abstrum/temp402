@@ -17,6 +17,7 @@ public class MainActivity extends Activity {
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        try { s.setUserAgentString(s.getUserAgentString() + " currum/" + getPackageManager().getPackageInfo(getPackageName(), 0).versionName); } catch (Exception ignored) { }
         web.setWebChromeClient(new WebChromeClient());
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {

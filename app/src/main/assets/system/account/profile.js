@@ -100,5 +100,5 @@ $$('[data-ck]').forEach(b=>b.onclick=()=>{store.set('ldCk',b.dataset.ck);$('#coo
 {const pf=$('#prof');const tab=t=>{$('#pfme').classList.toggle('hidden',t!=='me');$('#pfinfo').classList.toggle('hidden',t!=='info');$$('#pft button').forEach(b=>b.classList.toggle('on',b.dataset.pt===t));pf.scrollTop=0};
 $('#pft').onclick=e=>{const b=e.target.closest('[data-pt]');if(b)tab(b.dataset.pt)};
 $('#pfinfo').addEventListener('click',e=>{if(e.target.closest('a'))setTimeout(()=>pf.close(),0)});
-pf.addEventListener('close',()=>tab('me'));$('#pfbld').textContent='1'}
+pf.addEventListener('close',()=>tab('me'));$('#pfbld').textContent=(navigator.userAgent.match(/currum\/([\d.]+)/)||[])[1]||'dev'}
 $$('a[data-s]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#cf')?.scrollIntoView({behavior:'smooth'}),400)));

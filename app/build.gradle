@@ -1,11 +1,12 @@
 plugins { id "com.android.application" }
 // GitHub Actions numbers every run by itself, so there is nothing to bump by hand
 def buildNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int
+def n = buildNo + 31   // run 2 = 1.0.0
 
 android {
     namespace "com.schlerium.play.crm"
     compileSdk 34
-    defaultConfig { applicationId "com.schlerium.play.crm"; minSdk 26; targetSdk 34; versionCode buildNo; versionName "100.2.${buildNo}" }
+    defaultConfig { applicationId "com.schlerium.play.crm"; minSdk 26; targetSdk 34; versionCode buildNo; versionName "${n.intdiv(33)}.${n.intdiv(11) % 3}.${n % 11}" }
     signingConfigs {
         release {
             storeFile System.getenv("KEYSTORE_PATH") ? file(System.getenv("KEYSTORE_PATH")) : null
