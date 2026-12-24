@@ -1,0 +1,5 @@
+/* ===== picker scroll fix, no pull-to-refresh ===== */
+html,body{overscroll-behavior-y:none}
+#pick{justify-content:flex-start;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}#pick>h2{margin-top:auto}#pick>.pg{margin-bottom:auto}
+@media(max-width:600px){.pv{height:96px}.pc{padding:12px}}
+.xbtn{min-width:44px;height:44px;padding:0!important;display:grid;place-items:center;font-size:18px!important;line-height:1;touch-action:manipulation}

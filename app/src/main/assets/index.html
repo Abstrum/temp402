@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* shows which file is missing or broken instead of a stuck intro */
+addEventListener('error',e=>{const t=e.target,tag=t&&t.tagName,u=tag==='SCRIPT'?t.src:tag==='LINK'?t.href:'';if(tag&&!u)return;if(u&&!u.includes('/assets/'))return;
+ const m=u?'Missing file: '+u.split('/assets/')[1]:e.message+' ('+String(e.filename||'').split('/assets/')[1]+':'+e.lineno+')';
+ let b=document.getElementById('loaderr');if(!b){b=document.createElement('pre');b.id='loaderr';b.style.cssText='position:fixed;left:0;right:0;top:0;max-height:60%;overflow:auto;z-index:99999;margin:0;padding:12px;background:#a00;color:#fff;font:12px monospace;white-space:pre-wrap';document.documentElement.append(b)}if(!b.textContent.includes(m))b.textContent+=m+'\n'},true);</script>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta http-equiv="Pragma" content="no-cache">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; connect-src 'self' https://api.datamuse.com https://cdn.jsdelivr.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com wss://broker.emqx.io:8084 wss://broker.hivemq.com:8884">
+<title>currum — flick, pocket, win</title>
+<meta name="description" content="currum (BETA): live carrom and karrom. Zero ads.">
+<meta name="theme-color" content="#f6f4ee">
+<meta property="og:title" content="currum"><meta property="og:description" content="Your carrom club.">
+
+<script>try{var t=localStorage.getItem('ldTheme');if(['default','metal','marine','holo','aero','diesel'].indexOf(t)>-1)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap">
+<!-- system/styles -->
+<link rel="stylesheet" href="system/styles/base.css">
+<!-- themes/metal -->
+<link rel="stylesheet" href="themes/metal/metal.css">
+<!-- themes/marine -->
+<link rel="stylesheet" href="themes/marine/marine.css">
+<!-- themes/picker -->
+<link rel="stylesheet" href="themes/picker/picker.css">
+<!-- themes/holo -->
+<link rel="stylesheet" href="themes/holo/holo.css">
+<!-- themes/aero -->
+<link rel="stylesheet" href="themes/aero/aero.css">
+<!-- system/styles -->
+<link rel="stylesheet" href="system/styles/common.css">
+<!-- system/multiplayer -->
+<link rel="stylesheet" href="system/multiplayer/rooms.css">
+<!-- games/wordle -->
+<!-- games/carrom -->
+<link rel="stylesheet" href="games/carrom/carrom.css">
+<!-- themes/picker -->
+<link rel="stylesheet" href="themes/picker/picker-cards.css">
+<!-- system/birthday -->
+<!-- system/styles -->
+<link rel="stylesheet" href="system/styles/layout.css">
+<!-- games/logic -->
+<!-- system/styles -->
+<link rel="stylesheet" href="system/styles/layout-end.css">
+<!-- themes/diesel -->
+<link rel="stylesheet" href="themes/diesel/diesel.css">
+<!-- system/styles -->
+<link rel="stylesheet" href="system/styles/fixes.css">
+</head>
+<body>
+<div id="intro"><div class="dev">developed by <b>schlerium</b></div><svg id="cin" viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="20" fill="#e9cf9c" stroke="#6b4019" stroke-width="12"/><g fill="#1c1208"><circle cx="30" cy="30" r="12"/><circle cx="170" cy="30" r="12"/><circle cx="30" cy="170" r="12"/><circle cx="170" cy="170" r="12"/></g><circle cx="100" cy="88" r="34" fill="none" stroke="#a5542a" stroke-width="2"/><circle class="k k1" cx="90" cy="84" r="9" fill="#f7f3e8" stroke="#8a6a3a"/><circle class="k k2" cx="110" cy="84" r="9" fill="#2b2622"/><circle class="k k3" cx="100" cy="100" r="9" fill="#d33a2c"/><circle class="st" cx="100" cy="162" r="13" fill="#0aa0a8" stroke="#fff" stroke-width="3"/></svg><div class="wm">currum</div></div>
+<style>#cin{width:min(72vw,300px)}#cin .st{animation:fl 1s .7s cubic-bezier(.6,0,.9,.4) both}#cin .k{animation:1s 1.65s cubic-bezier(.1,.8,.3,1) forwards}#cin .k1{animation-name:k1}#cin .k2{animation-name:k2}#cin .k3{animation-name:k3}@keyframes fl{to{transform:translateY(-49px)}}@keyframes k1{to{transform:translate(-60px,-54px)}}@keyframes k2{to{transform:translate(60px,-54px)}}@keyframes k3{to{transform:translate(52px,48px)}}#qz{font:800 13px system-ui;white-space:nowrap;align-self:center}#mmode{margin:0 0 12px}</style>
+<header><div class="aeronav"><button class="orb" id="ob" aria-label="Back">‹</button><button class="orb" id="of" aria-label="Forward">›</button></div><a class="brand" href="#/" id="brand"><img id="nl" alt=""><span>currum<sup class="bt">beta</sup></span></a>
+<nav id="nav"><a href="#/games">Play</a><a href="#/about">About</a></nav>
+<div class="addr" id="addr"></div>
+<div class="acts"><span id="qz" title="Quartz"></span><button class="btn sm tbtn" id="tbtn" type="button" aria-label="Change theme" title="Change theme"></button><button class="btn sm pbtn" id="pbtn" type="button" aria-label="Profile" title="Profile"><span class="pav" id="pbav"></span></button><button id="burger" aria-label="Menu">☰</button></div></header>
+<main id="app"></main>
+<dialog id="auth"><form id="af" autocomplete="on"><div class="row"><h3 id="at">Log in</h3><button type="button" class="chip xbtn" id="ax" aria-label="Close">✕</button></div>
+<div class="sw hidden" id="amode"><button type="button" data-m="in">Log in</button><button type="button" data-m="up">Create account</button></div>
+<p class="mut" id="ahint" style="font-size:14px"></p>
+<input type="text" id="an" maxlength="12" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="username" required>
+<div class="pwf hidden" id="apw"><input type="password" id="ap" autocomplete="current-password" placeholder="password" maxlength="64"><button type="button" class="chip" id="aeye" aria-label="Show or hide password" aria-pressed="false">👁</button></div>
+<input type="password" id="ap2" class="hidden" autocomplete="new-password" placeholder="repeat password" maxlength="64">
+<p id="apv" class="mut hidden" style="font-size:15px"></p><p id="aerr" role="alert" style="font-size:14px;min-height:1.3em;margin:0;color:#d1243c"></p>
+<button class="btn pri" id="as">Log in</button></form></dialog>
+<dialog id="prof" aria-label="Profile"><div class="row"><h3>Profile</h3><button type="button" class="chip xbtn" id="pfx" aria-label="Close">✕</button></div>
+<div class="sw" id="pft"><button type="button" data-pt="me" class="on">Profile</button><button type="button" data-pt="info">About</button></div>
+ <div id="pfme"><div class="pft"><div class="pfav" id="pfav"></div><div class="pfi"><b id="pfn">Guest</b><p class="mut" id="pfm">Your random avatar, made just for you.</p><button type="button" class="btn sm" id="pfre">↻ Rethink</button></div></div>
+<h4>Name</h4><div class="pfrow"><span class="mut" id="pfu">No local name yet</span><button type="button" class="btn sm" id="pfnm">Choose name</button></div>
+<div id="pfcl" class="hidden"><h4>Cloud features</h4><p class="mut pfp" id="pfct"></p>
+<div class="pfbt"><button type="button" class="btn sm pri" id="pfon">Turn on cloud features</button><button type="button" class="btn sm pri hidden" id="pfli">Log in / Create account</button><button type="button" class="btn sm hidden" id="pflo">Log out of cloud</button></div>
+<div id="pfpub" class="hidden"><h4>Show publicly as</h4><div class="sw" id="pfpb"><button type="button" data-pub="local">Local name</button><button type="button" data-pub="cloud">Cloud name</button></div></div>
+<div id="pfsec" class="hidden"><h4>Your record</h4><div id="pfst"></div></div>
+<div class="pfbt" style="margin-top:16px"><button type="button" class="btn sm hidden" id="pfoff">Switch back to local only</button><button type="button" class="btn sm danger hidden" id="pfdel">Delete my cloud data</button></div></div>
+<h4>Sound</h4><div class="sw" id="pfs"><button type="button" data-snd="on">On</button><button type="button" data-snd="off">Off</button></div>
+
+</div>
+ </div>
+ <div id="pfinfo" class="hidden"><div class="bn">currum <span class="bt">beta</span></div>
+ <p class="mut pfp" style="margin-top:8px">Your carrom club. currum is a BETA: new things appear, old things move, and a few may break. Zero ads.</p>
+ <h4>Explore</h4><div class="lk"><a href="#/games">Play</a></div>
+ <h4>More</h4><div class="lk"><a href="#/about">About</a><a href="#" id="replay">Replay intro</a></div>
+ <h4>Legal</h4><div class="lk"><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/terms">Cookies</a></div>
+ <small class="mut"><span id="pfcopy">© 2026 schlerium · BETA</span><br>Build <span id="pfbld"></span> · Free during beta</small></div></dialog>
+<dialog id="cons" aria-label="Cloud features"><div class="cf"><div class="row"><h3>Cloud features</h3><button type="button" class="chip xbtn" id="cox" aria-label="Close">✕</button></div>
+<p>Cloud features are optional and off by default. Without them everything stays on this device. If you turn them on:</p>
+<ul class="pfl"><li>Your cloud username, a hashed password, your avatar and your game results (wins and losses against real people) are stored on Google Firebase, an external server.</li><li>Only you can read them. Other players never see your record.</li><li>Your local name and settings are not uploaded.</li><li>You can switch back to local only, or delete all your cloud data, at any time in Profile.</li></ul>
+<label class="chk"><input type="checkbox" id="coc"><span>I understand and agree to use an external server (Google Firebase) for these features.</span></label>
+<button type="button" class="btn pri" id="cogo" disabled>Continue</button></div></dialog>
+<dialog id="del" aria-label="Delete cloud data"><form id="delf"><div class="row"><h3>Delete my cloud data</h3><button type="button" class="chip xbtn" id="dlx" aria-label="Close">✕</button></div>
+<p class="mut" style="font-size:14px">This permanently deletes your cloud login, avatar, win/loss record and match history from Google Firebase. Your local name and settings on this device stay. It also erases your Veloux record, as the account is shared. This cannot be undone.</p>
+<input type="password" id="dlp" autocomplete="current-password" placeholder="enter your password to confirm" maxlength="64">
+<p id="dle" role="alert" style="font-size:14px;min-height:1.3em;margin:0;color:#d1243c"></p>
+<button class="btn pri danger" id="dlgo">Delete everything in the cloud</button></form></dialog>
+<div id="pick" class="gone" role="dialog" aria-label="Choose a theme"><h2>Pick a theme</h2><p>You can change later</p><div class="plg"></div><div class="pst" id="pst">
+<button class="pc" data-t="metal"><div class="pv p2"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><b>Metal Oxygen</b><span>Brushed metal, glossy blue glass, LCD display, collapsible panels.</span><em></em></button>
+<button class="pc" data-t="holo"><div class="pv p4"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><b>Holographic</b><span>Dark HUD panels, scrambling readouts, tilting glass, live waveforms.</span><em></em></button>
+<button class="pc" data-t="aero"><div class="pv p5"><i class="a"></i><i class="b"></i><i class="c"></i><i class="e"></i><i class="d"></i></div><b>Frutiger Aero Eco</b><span>Glass browser window, sky and grass, glossy orbs, floating bubbles, folder tabs.</span><em></em></button>
+<button class="pc" data-t="diesel"><div class="pv p6"><i class="a"></i><i class="b"></i><i class="c"></i></div><b>Dieselpunk</b><span>Riveted brass frames, amber terminal screens, pixel lettering.</span><em></em></button>
+<button class="pc" data-t="marine"><div class="pv p3"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></div><b>Marine Breeze</b><span>Sun-warmed sand panels, driftwood signs, palm shade and a turquoise tide.</span><em></em></button>
+<button class="pc" data-t="default"><div class="pv p1"><i class="a"></i><i class="b"></i><i class="c"></i></div><b>Scrap Paper</b><span>Bold outlines, hard shadows, taped-together scraps.</span><em></em></button></div><div class="psh"></div><div class="pnm" id="pnm"></div><div class="pwm">currum</div><button class="pent" id="pent">Enter</button></div>
+<div id="toasts"></div>
+<div id="cookie" class="card hidden"><b>A few cookies, nothing more.</b><p class="mut" style="font-size:14px;margin:6px 0 12px">We only store a few preferences in your browser. No trackers, no ads.</p><button class="btn sm pri" data-ck="1">Accept</button> <button class="btn sm" data-ck="0">Decline</button></div>
+<!-- system/intro -->
+<!-- system/core -->
+<script src="system/core/utils.js"></script>
+<!-- system/sound -->
+<script src="system/sound/engine.js"></script>
+<!-- games/pipopipette -->
+<!-- system/sound -->
+<script src="system/sound/common-sounds.js"></script>
+<!-- games/snake -->
+<!-- games/carrom -->
+<script src="games/carrom/sounds/sounds.js"></script>
+<!-- games/wordle -->
+<!-- system/sound -->
+<script src="system/sound/room-sounds.js"></script>
+<!-- system/core -->
+<script src="system/core/state.js"></script>
+<script src="system/intro/intro.js"></script>
+<!-- system/intro -->
+<!-- themes/picker -->
+<script src="themes/picker/themes.js"></script>
+<!-- themes/metal -->
+<script src="themes/metal/metal.js"></script>
+<!-- themes/holo -->
+<script src="themes/holo/holo.js"></script>
+<!-- themes/aero -->
+<script src="themes/aero/aero.js"></script>
+<!-- system/account -->
+<script src="system/account/cloud-account.js"></script>
+<!-- system/pages -->
+<script src="system/pages/pages.js"></script>
+<!-- system/core -->
+<script src="system/core/text.js"></script>
+<script src="system/core/currum.js"></script>
+<!-- system/multiplayer -->
+<script src="system/multiplayer/bus.js"></script>
+<script src="system/multiplayer/shared.js"></script>
+<!-- games/snake -->
+<!-- system/multiplayer -->
+<script src="system/multiplayer/state.js"></script>
+<!-- games/pipopipette -->
+<!-- games/snake -->
+<!-- system/multiplayer -->
+<script src="system/multiplayer/chat.js"></script>
+<!-- games/pipopipette -->
+<!-- games/snake -->
+<!-- system/multiplayer -->
+<script src="system/multiplayer/rooms.js"></script>
+<script src="system/multiplayer/host-handover.js"></script>
+<script src="system/multiplayer/reconnect.js"></script>
+<!-- games/buckshot -->
+<!-- games/carrom -->
+<script src="games/carrom/engine.js"></script>
+<script src="games/carrom/win-chance.js"></script>
+<script src="games/carrom/powers/powers.js"></script>
+<script src="games/carrom/rules.js"></script>
+<script src="games/carrom/visuals/achievements.js"></script>
+<script src="games/carrom/visuals/controls.js"></script>
+<script src="games/carrom/visuals/sand-board.js"></script>
+<script src="games/carrom/visuals/board.js"></script>
+<!-- games/wordle -->
+<!-- games/carrom -->
+<script src="games/carrom/pages.js"></script>
+<!-- games/logic -->
+<!-- system/core -->
+<script src="system/core/reveal.js"></script>
+<!-- system/account -->
+<script src="system/account/presence.js"></script>
+<!-- system/core -->
+<script src="system/core/router.js"></script>
+<!-- system/account -->
+<script src="system/account/profile.js"></script>
+<!-- system/birthday -->
+<!-- system/core -->
+<script src="system/core/boot.js"></script>
+</body>
+</html>

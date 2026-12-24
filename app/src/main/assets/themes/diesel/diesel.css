@@ -1,0 +1,26 @@
+/* ===== DIESELPUNK theme ===== */
+[data-theme=diesel]{--bg:#2b1b10;--ink:#ffb45c;--c:#ff7a14;--mut:#c08a55;--line:#8a4a18;--r:0px;--sh:3px 3px 0 #0d0703;--px:"Pixelify Sans",ui-monospace,monospace}
+[data-theme=diesel] body{font-family:var(--px);color:var(--ink);background:#3a2617 linear-gradient(rgba(0,0,0,.14) 1px,transparent 1px) 0 0/100% 4px}
+[data-theme=diesel] header{flex-wrap:wrap;gap:8px 12px;backdrop-filter:none;background:linear-gradient(#c8893a,#8d5722 55%,#6d3f18);border-bottom:4px solid #160c05;box-shadow:inset 0 2px 0 #f0bd6a,0 4px 0 rgba(0,0,0,.35)}
+[data-theme=diesel] .brand{color:#1b0e05;text-shadow:0 1px 0 #f0bd6a}
+[data-theme=diesel] #burger{display:none}
+[data-theme=diesel] #nav{order:5;flex:1 0 100%;position:static;transform:none;flex-direction:row;z-index:auto;padding:0;background:none;border:0;transition:none}
+[data-theme=diesel] #nav a,[data-theme=diesel] .btn,[data-theme=diesel] .chip{border:2px solid var(--c);border-radius:0;background:#20130a;color:var(--ink);font-family:var(--px);box-shadow:inset 0 0 0 2px #0d0703,var(--sh)}
+[data-theme=diesel] #nav a.on,[data-theme=diesel] .pri,[data-theme=diesel] .chip.on{background:var(--c);color:#1b0e05}
+[data-theme=diesel] .btn:hover{transform:none;filter:brightness(1.2);box-shadow:inset 0 0 0 2px #0d0703,var(--sh),0 0 12px rgba(255,122,20,.55)}
+[data-theme=diesel] .btn:active{transform:translate(2px,2px);box-shadow:none}
+[data-theme=diesel] .card,[data-theme=diesel] dialog{border:22px solid transparent;border-image:url("frame.webp") 42 fill/22px stretch;border-radius:0;background:none;box-shadow:none;padding:6px 8px;color:var(--ink)}
+[data-theme=diesel] .tile{background:none!important;transform:none;min-height:180px}[data-theme=diesel] .tile:hover{transform:translateY(-4px);box-shadow:none;filter:brightness(1.18)}
+[data-theme=diesel] .tile p,[data-theme=diesel] .card ul,[data-theme=diesel] .mut,[data-theme=diesel] .lead,[data-theme=diesel] .pagehead p,[data-theme=diesel] .eyebrow{color:var(--mut)}
+[data-theme=diesel] h1,[data-theme=diesel] h2,[data-theme=diesel] h3{font-family:var(--px);color:#ff9a2e;text-shadow:2px 2px 0 #0d0703}
+[data-theme=diesel] em{background:none;color:#ffd08a}
+[data-theme=diesel] .gc h3{border-bottom:2px solid var(--c);padding-bottom:4px;margin-bottom:6px}
+[data-theme=diesel] input[type=text],[data-theme=diesel] input[type=email],[data-theme=diesel] input[type=password],[data-theme=diesel] textarea{background:#160d07;border:2px solid var(--c);border-radius:0;color:var(--ink);font-family:var(--px)}
+[data-theme=diesel] .ticker{background:#160d07;border-block:2px solid var(--c);color:var(--c)}
+[data-theme=diesel] .sw,[data-theme=diesel] details{border-color:var(--line);border-radius:0}[data-theme=diesel] .sw button{color:var(--ink)}[data-theme=diesel] .sw button.on{background:var(--c);color:#1b0e05}
+[data-theme=diesel] .stats>div{border:2px solid var(--c);background:#20130a;padding:14px 6px}
+[data-theme=diesel] .best{background:none}
+[data-theme=diesel] .t{background:#20130a;color:var(--ink);border:2px solid var(--c);border-radius:0}
+[data-theme=diesel] footer{background:#1d1109;border-top:4px solid #8d5722;color:var(--mut)}
+.p6{background:#3a2617}.p6 .a{left:12px;right:12px;top:14px;bottom:30px;background:#1b110a;border:6px solid #b5792f;box-shadow:0 0 0 2px #160c05}.p6 .b{left:28px;top:32px;width:45%;height:3px;background:#ff7a14;box-shadow:0 14px #ff7a14,0 28px #ff7a14}.p6 .c{right:26px;top:32px;width:8px;height:46px;background:repeating-linear-gradient(#ff7a14 0 4px,#4a2408 4px 6px)}
+#pick.show .pc:nth-child(6){animation-delay:.5s}

@@ -1,0 +1,31 @@
+plugins { id "com.android.application" }
+// GitHub Actions numbers every run by itself, so there is nothing to bump by hand
+def buildNo = (System.getenv("GITHUB_RUN_NUMBER") ?: "1") as int
+
+android {
+    namespace "com.schlerium.play.crm"
+    compileSdk 34
+    defaultConfig { applicationId "com.schlerium.play.crm"; minSdk 26; targetSdk 34; versionCode buildNo; versionName "100.2.${buildNo}" }
+    signingConfigs {
+        release {
+            storeFile System.getenv("KEYSTORE_PATH") ? file(System.getenv("KEYSTORE_PATH")) : null
+            storePassword System.getenv("KEYSTORE_PASSWORD")
+            keyAlias System.getenv("KEY_ALIAS")
+            keyPassword System.getenv("KEY_PASSWORD")
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.release } }
+}
+dependencies { implementation "androidx.webkit:webkit:1.11.0" }
+
+// stop the build, naming the files, if anything the app loads is not in assets
+tasks.register("checkAssets") {
+    doLast {
+        def root = file("src/main/assets")
+        def need = ["themes/diesel/frame.webp"]
+        (new File(root, "index.html").getText("UTF-8") =~ /(?:src|href)="([^":#?]+\.(?:js|css))"/).each { need << it[1] }
+        def missing = need.findAll { !new File(root, it).isFile() }
+        if (missing) throw new GradleException("Missing in app/src/main/assets:\n  " + missing.join("\n  "))
+    }
+}
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn "checkAssets" }

@@ -1,0 +1,4 @@
+function route(instant){const k=location.hash.replace(/^#\/?/,''),v=V[k]||V[404],now=k==='games';if(!now)app.classList.add('out');
+  setTimeout(()=>{mpStop();timers.forEach(clearInterval);timers=[];app.innerHTML=v.h();document.title=v.t;v.i&&v.i();Pres.route(k);document.body.classList.toggle('crm',k==='carrom-classic'||k==='karrom');document.body.classList.toggle('krm',k==='karrom');scrollTo({top:0,left:0,behavior:'instant'});gmNote(k);app.classList.remove('out');reveal();metalize(k,v.t);holoize(k);aeroize(k);
+   const tk=['dice','pipopipette','snake','buckshot','carrom','carrom-classic','karrom','wordduel','word-duel','word-chase','logic'].includes(k)?'games':k;$$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+tk));$('#nav').classList.remove('open')},instant||first||now?0:180);first=false}
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');

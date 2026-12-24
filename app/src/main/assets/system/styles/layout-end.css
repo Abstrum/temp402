@@ -1,0 +1,18 @@
+/* b49: seat avatars are the player's polygon avatar */
+.arow .av{background:none;border:0;overflow:hidden}.arow .av svg{width:100%;height:100%;fill:none}
+.qc{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}.qc.hidden{display:none}.qc button{font:inherit;font-size:11px;line-height:1;padding:6px 7px;border:1px solid currentColor;border-radius:99px;background:transparent;color:inherit;cursor:pointer}.qc button:active{transform:scale(.94)}
+.crsc .cpfp{display:flex;flex:none;gap:2px}
+.crsc .cpfp i{display:block;width:32px;height:32px;border-radius:50%;overflow:hidden;background:rgba(255,255,255,.55)}
+.crsc .cpfp svg{display:block;width:100%;height:100%}
+html body.crm #sfxb{display:none}
+/* avatar fills its round frame in every theme */
+.pbtn{padding:0!important;aspect-ratio:1;overflow:hidden;border-radius:50%!important}.pbtn .pav{display:block;width:100%!important;height:100%!important;border-radius:50%!important;overflow:hidden}
+#prof .pfav{border-radius:50%!important}.pbtn .pav svg,#prof .pfav svg{display:block;width:100%;height:100%}
+#logo{height:auto!important;width:min(86vw,58vh);max-width:none;aspect-ratio:1}#nl,.plg img{width:auto;aspect-ratio:1;object-fit:contain}.plg img{margin:0 auto}
+#nl{flex:none}
+[data-theme=aero] header{top:env(safe-area-inset-top,0px)}
+[data-theme=aero] .brand{flex:none;gap:6px}[data-theme=aero] .brand span{white-space:nowrap}
+[data-theme=aero] #nl{width:37px;height:37px}
+[data-theme=aero] .acts{margin-left:auto;flex:none}
+#intro .dev{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));font:500 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.82);color:#2b2b2b}
+[data-theme=holo] #intro .dev{background:rgba(0,0,0,.5);color:#cfefff}
