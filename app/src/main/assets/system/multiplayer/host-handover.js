@@ -11,7 +11,7 @@ function mpHost(m){const R=MP.R,S=R.S,K=MP.K;let ch=false;const si=S.seats.findI
   if(S.seats[si].gone){delete S.seats[si].gone;if(S.ask&&S.ask.u===m.u){S.ask=null;S.at=Date.now()}ch=true}}
  switch(m.t){
   case 'hb':break;
-  case 'join':if(si>=0)ch=true;else if((S.st==='lobby'||K.late||(S.st==='over'&&K.optsOver))&&S.seats.length<K.max){S.seats.push({u:m.u,n:String(m.n||'Guest').replace(/[^A-Za-z0-9_]/g,'').slice(0,13)||'Guest',b:0,av:/^[0-9a-f]{24}$/.test(m.av||'')?m.av:''});ch=true}break;
+  case 'join':if(si>=0)ch=true;else if((S.st==='lobby'||K.late||(S.st==='over'&&K.optsOver))&&S.seats.length<K.max){S.seats.push({qz:Math.max(0,+m.qz||0),u:m.u,n:String(m.n||'Guest').replace(/[^A-Za-z0-9_]/g,'').slice(0,13)||'Guest',b:0,av:/^[0-9a-f]{24}$/.test(m.av||'')?m.av:''});ch=true}break;
   case 'leave':if(K.cont?si>=0&&m.u!==uid:si>0){if(K.leave)ch=K.leave(S,si);else{if(S.st==='lobby')S.seats.splice(si,1);else{S.seats[si].u=null;S.seats[si].b=1}ch=true}}break;
   case 'opt':if(m.u===uid&&(S.st==='lobby'||(S.st==='over'&&K.optsOver))&&K.opt)ch=K.opt(S,m);break;
   case 'xfer':if(m.u===uid&&K.xfer&&S.seats.length===2&&S.seats[1].u&&!S.seats[1].b&&S.ph!=='load'){const to=S.seats[1].u;K.swap(S);S.v=(S.v||0)+1;mpXfer(to)}return;
@@ -42,7 +42,8 @@ function mpRender(){const R=MP.R,K=MP.K;if(!R||!R.S||!R.in||!$('#mseats'))return
  else if(S.st==='over')c=`<p style="margin-top:10px"><b>${K.result(S)}</b></p>`+(R.host?(S.last?'<p class="mut">Room closing…</p>':K.optsOver?bsOverCtl(S,K):'<button class="btn pri" id="mag">Rematch</button>'):'<p class="mut">Waiting for the host to start a rematch</p>');
  else if(K.wd||K.lg)c='';else if(K.wc)c=K.xferBtn(S,R);
  else if(K.bs)c=`<p style="margin-top:10px"><b>Match ${S.mn}</b> · ${S.items?'with items':'without items'} · ${esc(S.seats[0].n)} vs ${esc(S.seats[1]?S.seats[1].n:'')}</p>`;
- else{const t=S.seats[S.turn];c=`<p style="margin-top:10px"><b class="un" style="--uh:${uhue(t.n)}">${esc(t.n)}</b>${t.u===uid?' (you)':''}'s turn <span class="mut" id="mtm"></span></p>${K.social?'':K.ctl(S,me)}${K.social||!S.lg||hold?'':`<p class="mut">${esc(S.lg)}</p>`}`}
+ else{const t=S.seats[S.turn];c=`<p style="margin-top:10px"><b class="un" style="--uh:${uhue(t.n)}">${esc(t.n)}</b>${t.u===uid?' (you)':''}'s turn <span class="mut" id="mtm"></span></p>${K.social?'':K.ctl(S,me)}${K.social||(!K.vote&&(!S.lg||hold))?'':`<div class="mrow"><p class="mut">${hold?'':esc(S.lg||'')}</p>${K.vote?'<div id="cvote"></div>':''}</div>`}`}
+ if(K.vote&&S.st==='over')c+='<div class="mrow"><div id="cvote"></div></div>';
  mpAsk(R);if(S.ask&&S.st==='play')c+='<p class="mut">Player disconnected. Waiting for the host…</p>';
  setH($('#mctl'),c);setH($('#mdice'),K.social&&S.st==='play'?K.ctl(S,me):'');if(R.dn){R.dn=false;dFace('#sdie',S.die)}
  if(S.st!=='lobby')sfxMp(S,R,me,K);

@@ -34,3 +34,19 @@ body.crm::before,body.crm::after{animation:none!important;filter:none!important}
 .cpow{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:6px}.cpow>div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .cpow p{margin:0;font-size:12px}.cpow button{font:inherit;font-size:12px;font-weight:700;padding:7px 10px;border:2px solid currentColor;border-radius:8px;background:none;color:inherit;cursor:pointer}
 .cpow button.on{background:#2bb24c;border-color:#2bb24c;color:#fff}.cpow button:disabled{opacity:.45}
+
+.crsc{flex-wrap:nowrap;align-items:flex-start;justify-content:space-between}
+.crsc b{align-self:center}
+.crsc .cpfp{gap:8px;min-width:0}
+.crsc .cplr{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.crsc .cplr small{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qzi{width:1.2em;height:1.2em;vertical-align:-.25em;object-fit:contain}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mrow>p{flex:1;min-width:0;margin:0}
+#cvote{margin-left:auto;text-align:center;font-size:12px}
+#cvote p{margin:0 0 2px}
+#cvote button{font:inherit;font-weight:700;color:inherit;background:none;border:1.5px solid currentColor;border-radius:8px;padding:5px 10px}
+.qzfly,.qzvault{position:fixed;z-index:99999;pointer-events:none}
+.qzfly{width:22px;height:22px;font-size:20px;line-height:22px}
+.qzfly .qzi{width:22px;height:22px}
+.qzvault{top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;padding:6px 12px;border-radius:20px;background:#fff;color:#123;font-weight:700;box-shadow:0 2px 8px #0005}

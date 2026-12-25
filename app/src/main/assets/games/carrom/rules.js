@@ -1,6 +1,7 @@
 const CRK={name:'Carrom',max:4,
  pub(S,now){if(S.drop)S.drop.left=Math.max(0,CPT-(now-S.drop.at))},
  promote(S,now){if(S.drop)S.drop.at=now-(CPT-S.drop.left);S.dnext=now+carWait()},
+ vote:1,
  init(S){S.lim=45000;S.pw=+(store.get('crMode')==='1');S.votes={};S.next=null},
  start(S){if(S.next!=null)S.pw=S.next;S.next=null;S.votes={};S.drop=null;S.on=null;S.fog={};
   for(const k in S.nu||{})if(S.inv&&S.inv[k])S.inv[k].n=(S.inv[k].n||0)+1;S.nu={}; // unused neutrino goes backS.dnext=Date.now()+6000;if(S.seats.length===3){const u=S.seats.map(s=>s.n);S.seats.push({u:null,n:BN.find(n=>!u.includes(n))||'Bot'+rnd(99),b:1})}
@@ -18,7 +19,7 @@ const CRK={name:'Carrom',max:4,
   S.lq=m.q||'';const P=carMk(S.pcs);const sk=Object.assign(carStk(x,y,svx,svy),{gh,nu});P.push(sk);const rec={f:S.pcs.map(p=>p.slice()),x,y,vx:svx,vy:svy,si,g:gh,nu};let got='';
   if(S.pw&&S.drop&&Date.now()-S.drop.at<CPT){const d=S.drop,n=carClaimStep(carMk(S.pcs).concat([Object.assign(carStk(x,y,svx,svy),{gh,nu})]),d,T),st=S.seats[si],ok=n>0&&!st.b;
    rec.dp={t:d.t,x:d.x,y:d.y,n:ok?n:-1};if(ok){S.inv=S.inv||{};const v=S.inv[st.n]=S.inv[st.n]||{};v[d.t]=(v[d.t]||0)+1;got=st.n+' claimed '+CPW[d.t][1];S.drop=null;S.dnext=Date.now()+carWait()}}
-  if(gh)delete on.g;const res=carRun(P);rec.n=res.n;if(!S.fs)S.fs=[0,0,0,0];rec.k=++S.fs[si];
+  if(gh)delete on.g;delete on.u; /* both last one shot */const res=carRun(P);rec.n=res.n;if(!S.fs)S.fs=[0,0,0,0];rec.k=++S.fs[si];
   S.pcs=P.filter(p=>p.on&&p.id!==99).map(p=>[p.id,p.t,Math.round(p.x*100)/100,Math.round(p.y*100)/100]);
   const pk=res.out.filter(id=>id!==99),foul=res.out.includes(99),nm=S.seats[si].n,onb=c=>S.pcs.filter(p=>p[1]===c).length;
   const ownP=pk.filter(id=>carCol(id)===T),qP=pk.includes(0);let cont=false;const lg=[];
@@ -56,7 +57,7 @@ const CRK={name:'Carrom',max:4,
   let best=null,bs=-1e9;tries.forEach(t=>{const out=carTry(S.pcs,t.s[0],t.s[1],t.dx*t.v,t.dy*t.v);let v=Math.random()*14;out.forEach(id=>{v+=id===99?-40:id===0?8:carCol(id)===T?10:-9});if(v>bs){bs=v;best=t}});
   return best&&{t:'shot',x:best.s[0],y:best.s[1],vx:best.dx*best.v,vy:best.dy*best.v}},
  tick(S,now){if(S.st!=='play')return false;
-  if(S.ph==='anim'){if(now-S.at>S.dur){S.ph='aim';S.at=now;if(S.fin)S.st='over';return true}return false}
+  if(S.ph==='anim'){if(now-S.at>S.dur){S.ph='aim';S.at=now;if(S.fin){S.st='over';if(!S.seats.some(x=>x.b))S.seats.forEach((x,i)=>{if(carC(S,i)===S.win)x.qz=(x.qz||0)+10})}return true}return false}
   if(S.ask)return false;
   if(S.pw){if(S.drop){if(now-S.drop.at>=CPT){S.drop=null;S.dnext=now+carWait();return true}}
    else if(now>=(S.dnext||0)){const d=carSpawn(S);if(d){d.at=now;S.drop=d;return true}}}
@@ -74,9 +75,9 @@ const CRK={name:'Carrom',max:4,
   c.S=S;c.me=me;c.sd=me>=0?carSide(S,me):0;c.dirty=true;
   {const d=S.drop,k=d?d.id+':'+d.left:'';if(c.dk!==k){c.dk=k;c.dend=d?Date.now()+d.left:0}}
   carPowUi(el,c,S,R,me);
-  {const sc=el.querySelector('.crsc');if(sc&&S.seats){const nm=t=>S.seats.filter((x,i)=>carC(S,i)===t).map(x=>x.n).join(' & '),w=S.wl||[0,0];
-   sc.innerHTML='<small></small><b></b><small></small>';const q=sc.children;q[0].textContent='\u26aa '+nm(0);q[1].textContent=w[S.flip||0]+' \u2013 '+w[1-(S.flip||0)];q[2].textContent=nm(1)+' \u26ab';
-   const pf=t=>{const e=document.createElement('span');e.className='cpfp';e.innerHTML=S.seats.filter((x,i)=>carC(S,i)===t).map(x=>'<i>'+seatAv(x)+'</i>').join('');return e};sc.prepend(pf(0));sc.append(pf(1))}}
+  {const sc=el.querySelector('.crsc');if(sc&&S.seats){const w=S.wl||[0,0];
+   const side=t=>'<span class="cpfp">'+S.seats.map((x,i)=>carC(S,i)!==t?'':'<span class="cplr"><i>'+seatAv(x)+'</i><small>'+(t?'\u26ab ':'\u26aa ')+esc(x.n)+'</small><small>'+qzIcon+' '+(x.u===uid?qzMine():x.b?0:+x.qz||0)+'</small></span>').join('')+'</span>';
+   const h=side(0)+'<b>'+w[S.flip||0]+' \u2013 '+w[1-(S.flip||0)]+'</b>'+side(1);if(sc._h!==h){sc._h=h;sc.innerHTML=h}}}
   {const host=el.querySelector('.crsc');let sw=el.querySelector('.cwin'),w=el.querySelector('.cpw');
    if(!sw&&host){sw=document.createElement('label');sw.className='cpsw cwin';sw.innerHTML='<span>Win chance counter</span><input type="checkbox" role="switch" aria-label="Win chance counter"><i></i>';host.after(sw);sw.querySelector('input').onchange=e=>{CARPROB=e.target.checked;store.set('carProb',CARPROB?'1':'0');carProbUi(el)}}
    if(!w&&sw){w=document.createElement('div');w.className='cpw';sw.after(w)}

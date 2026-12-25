@@ -20,10 +20,10 @@ function mpEnter(){sh('#mlobby',false);sh('#mroom',true);const R=MP.R;
     if(r>=0&&nw-R.rx>12000+r*6000){const S=JSON.parse(JSON.stringify(R.S));S.ep=(S.ep||0)+1;mpDrop(S,old);mpPromote(S);return}}
    if(nw-R.rx>300000)mpLeave('Host disconnected')};
   const e=$('#mtm');if(e&&R.S&&R.S.st==='play'&&R.S.ph!=='anim')e.textContent='· '+Math.ceil(Math.max(0,R.dl-Date.now())/1e3)+'s'},300))}
-function mpCreate(){if(MP.R)return;const me=MP.L.me,id=rid(5),S={nm:me+"'s room",st:'lobby',seats:[{u:uid,n:me,b:0,av:AV.seed()}],lim:30000,turn:0,lg:''};if(MP.K.init)MP.K.init(S);
+function mpCreate(){if(MP.R)return;const me=MP.L.me,id=rid(5),S={nm:me+"'s room",st:'lobby',seats:[{u:uid,n:me,b:0,av:AV.seed(),qz:qzMine()}],lim:30000,turn:0,lg:''};if(MP.K.init)MP.K.init(S);
  MP.R={id,host:true,S,rx:Date.now(),dl:0,hb:0,ad:0,in:true};Bus.sub(mpTop(MP.k,'r/'+id),mpOnRoom);mpEnter();mpPub()}
 function mpJoin(id){if(MP.R)return;const r=MP.L.rm.get(id);if(!r)return;const tp=mpTop(MP.k,'r/'+id),R=MP.R={id,host:false,S:null,rx:Date.now(),dl:0,in:false,hu:r.u};
- Bus.sub(tp,mpOnRoom);mpEnter();$('#mt').textContent=r.nm;const me=MP.L.me,sj=()=>Bus.pub(tp,{k:'a',t:'join',n:me,av:AV.seed()});sj();
+ Bus.sub(tp,mpOnRoom);mpEnter();$('#mt').textContent=r.nm;const me=MP.L.me,sj=()=>Bus.pub(tp,{k:'a',t:'join',n:me,av:AV.seed(),qz:qzMine()});sj();
  R.jr=setInterval(()=>{if(MP.R===R&&!R.in)sj();else clearInterval(R.jr)},1200);R.jt=setTimeout(()=>{if(MP.R===R&&!R.in)mpLeave('Room did not respond')},7000)}
 function mpOnRoom(m){const R=MP.R;if(!R)return;
  if(m.k==='c'){if(m.u!==uid)mpSocial(m);return}

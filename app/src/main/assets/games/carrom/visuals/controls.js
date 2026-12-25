@@ -2,13 +2,13 @@ const carOn=(S,i,p)=>p==='n'?!!(S.nu&&S.seats[i]&&S.nu[S.seats[i].n]):!!(S.on&&S
 const carLine=c=>c.S&&carOn(c.S,c.me,'u')?c.line||0:0;
 const carAt=(sd,k,f)=>carRot(CAR.BX0+(CAR.L-2*CAR.BX0)*(k===2?1-f:f),CAR.L-CAR.BASE,(sd+k)%4);
 function carPowUi(el,c,S,R,me){const b=el.querySelector('.cpow');if(!b)return;const mine=me>=0&&S.turn===me&&carLive(S),inv=me>=0&&S.inv&&S.inv[S.seats[me].n]||{},fog=me>=0&&S.fog&&S.fog[me];
- const k=JSON.stringify([S.pw,S.next,S.votes,S.seats.map(x=>[x.u,x.b,!!x.gone]),mine,inv,S.on,S.nu,fog,me,c.line]);if(c.pk===k&&b.firstChild)return;c.pk=k;let h='';
+ const k=JSON.stringify([S.pw,S.next,S.votes,S.seats.map(x=>[x.u,x.b,!!x.gone]),mine,inv,S.on,S.nu,fog,me,c.line]);const vb=document.getElementById('cvote');if(vb){let v='';if(me>=0){const o=S.votes||{},hu=S.seats.filter(x=>!x.b&&x.u&&!x.gone),nm=p=>p?'Magical':'Regular';v=`<p>Mode: <b>${nm(S.pw)}</b>${S.next!=null?' · next: <b>'+nm(S.next)+'</b>':''}</p><button type="button">${o[uid]?'Cancel vote':'Vote '+nm(!S.pw)} (${hu.filter(x=>o[x.u]).length}/${Math.floor(hu.length/2)+1})</button>`}if(vb._h!==v){vb._h=v;vb.innerHTML=v}vb.onclick=e=>{if(e.target.closest('button'))mpAct({t:'vote'})}}
+ if(c.pk===k&&b.firstChild)return;c.pk=k;let h='';
  if(S.pw&&mine&&carOn(S,me,'u'))h+='<div>'+['My side','Left','Opposite','Right'].map((n,i)=>`<button type="button" data-l="${i}" class="${(c.line||0)===i?'on':''}">${n}</button>`).join('')+'</div>';
  if(S.pw&&me>=0)h+='<div>'+Object.keys(CPW).map(p=>{const n=inv[p]||0,a=carOn(S,me,p),used=a&&S.on&&S.on.si===me&&S.on.used&&S.on.used[p];return n||a?`<button type="button" data-p="${p}" class="${a?'on':''}"${!mine||used?' disabled':''}>${cpIcon(p)} ${CPW[p][1]}${a?(used?' active':' ready ✕'):' ×'+n}</button>`:''}).join('')+'</div>';
  if(S.pw&&fog)h+=`<p>${cpIcon('f')} Fog of war: your aiming line is hidden this turn.</p>`;
- if(me>=0){const v=S.votes||{},hu=S.seats.filter(x=>!x.b&&x.u&&!x.gone),nm=p=>p?'Magical':'Regular';h+=`<p>Mode: <b>${nm(S.pw)}</b>${S.next!=null?' · next match: <b>'+nm(S.next)+'</b>':''}</p><div><button type="button" data-v="1">${v[uid]?'Cancel vote':'Vote '+nm(!S.pw)} (${hu.filter(x=>v[x.u]).length}/${Math.floor(hu.length/2)+1})</button></div>`}
  b.innerHTML=h;
- b.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.v){mpAct({t:'vote'});return}if(t.dataset.l){c.line=+t.dataset.l;c.dirty=true;carPowUi(el,c,c.S,R,c.me);carSend(c,true);return}
+ b.onclick=e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.l){c.line=+t.dataset.l;c.dirty=true;carPowUi(el,c,c.S,R,c.me);carSend(c,true);return}
   if(t.dataset.p){if(t.dataset.p==='u')c.line=0;if(t.dataset.p==='f'&&!carOn(c.S,c.me,'f')){const n=c.S.seats.length,o=c.S.seats[(c.me+1)%n];if(o&&o.b){toast('Fog has no effect on a bot. Saved for later');return}}mpAct({t:'pow',p:t.dataset.p})}};
  }
 function carAimDraw(g,S,s,dx,dy,ghost,fog){const L=CAR.L,ln=Math.sqrt(dx*dx+dy*dy);if(!(ln>6))return 0;const ux=dx/ln,uy=dy/ln,pw=Math.min(1,ln/CAR.PULL);
