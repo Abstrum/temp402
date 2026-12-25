@@ -5,7 +5,10 @@ const inLG=()=>['#/games','#/carrom','#/carrom-classic','#/karrom'].includes(loc
 function loadMqtt(cb){if(window.mqtt)return cb();let d=false;const f=()=>{if(!d){d=true;cb()}};const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';s.onload=f;s.onerror=f;document.head.append(s);setTimeout(f,6000)}
 const qzKey=()=>cloudOn()&&Acct.S?'qzC':'qzL';
 // your own icon: system/core/quartz.png (falls back to the emoji until you add it)
-const qzIcon='<img class="qzi" src="system/core/quartz.png" alt="💠">',qzMine=()=>10*(+store.get(qzKey())||0);
+const qzIcon='<img class="qzi" src="system/core/quartz.png" alt="💠">',qzMine=()=>10*(+store.get(qzKey())||0)+(+store.get(qzKey()+'G')||0);
+// daily gift: 1-5 quartz once per calendar day, kept apart from win quartz so cloud sync never overwrites it
+const qzDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},qzClaimed=()=>(store.get(qzKey()+'D')||'')>=qzDay();
+function qzClaim(){if(qzClaimed())return 0;const n=1+rnd(5),k=qzKey();store.set(k+'D',qzDay());store.set(k+'G',(+store.get(k+'G')||0)+n);qzShow();return n}
 document.addEventListener('error',e=>{if(e.target.classList&&e.target.classList.contains('qzi'))e.target.replaceWith('💠')},true);
 function qzShow(){const q=$('#qz'),n=qzMine();if(q._n!==n){q._n=n;q.innerHTML=qzIcon+' '+n}}
 // 10 quartz fly from the board into the vault (the counter at the top)

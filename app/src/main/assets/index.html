@@ -53,7 +53,7 @@ addEventListener('error',e=>{const t=e.target,tag=t&&t.tagName,u=tag==='SCRIPT'?
 <div id="intro"><div class="dev">developed by <b>schlerium</b></div><svg id="cin" viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="20" fill="#e9cf9c" stroke="#6b4019" stroke-width="12"/><g fill="#1c1208"><circle cx="30" cy="30" r="12"/><circle cx="170" cy="30" r="12"/><circle cx="30" cy="170" r="12"/><circle cx="170" cy="170" r="12"/></g><circle cx="100" cy="88" r="34" fill="none" stroke="#a5542a" stroke-width="2"/><circle class="k k1" cx="90" cy="84" r="9" fill="#f7f3e8" stroke="#8a6a3a"/><circle class="k k2" cx="110" cy="84" r="9" fill="#2b2622"/><circle class="k k3" cx="100" cy="100" r="9" fill="#d33a2c"/><circle class="st" cx="100" cy="162" r="13" fill="#0aa0a8" stroke="#fff" stroke-width="3"/></svg><div class="wm">currum</div></div>
 <style>#cin{width:min(72vw,300px)}#cin .st{animation:st 2.15s .5s linear both}#cin .k{animation:.9s 1.2s cubic-bezier(.1,.8,.3,1) forwards}#cin .k1{animation-name:k1}#cin .k2{animation-name:k2}#cin .k3{animation:k3 1.4s 1.2s linear forwards}@keyframes st{0%{transform:none;animation-timing-function:cubic-bezier(.6,0,.9,.4)}32.6%{transform:translateY(-40px);animation-timing-function:ease-out}44%,81.4%{transform:translateY(-44px);animation-timing-function:cubic-bezier(.1,.7,.3,1)}100%{transform:translateY(-30px)}}@keyframes k1{to{transform:translate(-60px,-54px)}}@keyframes k2{to{transform:translate(60px,-54px)}}@keyframes k3{0%{transform:none;animation-timing-function:cubic-bezier(.3,.5,.6,.9)}32%{transform:translateY(-79px);animation-timing-function:cubic-bezier(.4,.2,.7,.8)}75%{transform:translateY(-4px);animation-timing-function:ease-out}100%{transform:translateY(-12px)}}#qz{font:800 13px system-ui;white-space:nowrap;align-self:center}#mmode{margin:0 0 12px}</style>
 <header><div class="aeronav"><button class="orb" id="ob" aria-label="Back">‹</button><button class="orb" id="of" aria-label="Forward">›</button></div><a class="brand" href="#/" id="brand"><img id="nl" alt=""><span>currum<sup class="bt">beta</sup></span></a>
-<nav id="nav"><a href="#/games">Play</a><a href="#/about">About</a></nav>
+<nav id="nav"><a href="#/games">Play</a><a href="#/store">Store</a><a href="#/about">About</a></nav>
 <div class="addr" id="addr"></div>
 <div class="acts"><span id="qz" title="Quartz"></span><button class="btn sm tbtn" id="tbtn" type="button" aria-label="Change theme" title="Change theme"></button><button class="btn sm pbtn" id="pbtn" type="button" aria-label="Profile" title="Profile"><span class="pav" id="pbav"></span></button><button id="burger" aria-label="Menu">☰</button></div></header>
 <main id="app"></main>
@@ -174,6 +174,7 @@ addEventListener('error',e=>{const t=e.target,tag=t&&t.tagName,u=tag==='SCRIPT'?
 <script src="system/core/router.js"></script>
 <!-- system/account -->
 <script src="system/account/profile.js"></script>
+<script src="system/account/email.js"></script>
 <!-- system/birthday -->
 <!-- system/core -->
 <script src="system/core/boot.js"></script>

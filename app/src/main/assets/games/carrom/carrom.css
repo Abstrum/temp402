@@ -50,3 +50,4 @@ body.crm::before,body.crm::after{animation:none!important;filter:none!important}
 .qzfly{width:22px;height:22px;font-size:20px;line-height:22px}
 .qzfly .qzi{width:22px;height:22px}
 .qzvault{top:calc(env(safe-area-inset-top,0px) + 8px);right:10px;padding:6px 12px;border-radius:20px;background:#fff;color:#123;font-weight:700;box-shadow:0 2px 8px #0005}
+#qz .qzi{width:2em;height:2em;vertical-align:-.65em}
